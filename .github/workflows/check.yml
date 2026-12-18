@@ -1,0 +1,18 @@
+# Pull Request ごとに、変わった positions/*.json を確かめる（読めるか・形・画像の大きさ。数の範囲は見ない：PD08c）
+# ブランチ保護で「check」を必須にし、通らないものは Merge できないようにする
+name: check
+on:
+  pull_request:
+    paths: ["positions/**"]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: check
+        run: |
+          files=$(git diff --name-only origin/${{ github.base_ref }}...HEAD -- 'positions/*.json')
+          python tools/check.py $files

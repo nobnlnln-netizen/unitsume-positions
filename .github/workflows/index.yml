@@ -1,0 +1,25 @@
+# main が変わったら index.json を作り直す（ゆにつめの「取ってくる」はこれを読む）
+name: index
+on:
+  push:
+    branches: [main]
+    paths: ["positions/**"]
+permissions:
+  contents: write
+# Merge が続いたとき、前の実行と押し合って push が断られないよう 1 本ずつ流す（2026-12-19、本物で起きた）
+concurrency:
+  group: index
+  cancel-in-progress: false
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python tools/build_index.py .
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.json
+          git diff --cached --quiet || (git commit -m "index.json を作り直す" && git pull --rebase origin main && git push)
