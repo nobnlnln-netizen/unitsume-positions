@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
     paths: ["positions/**"]
+  workflow_dispatch:   # 手で流すとき（Actions の画面の Run workflow）
 permissions:
   contents: write
 # Merge が続いたとき、前の実行と押し合って push が断られないよう 1 本ずつ流す（2026-12-19、本物で起きた）
