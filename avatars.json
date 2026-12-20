@@ -1,0 +1,43 @@
+{
+ "ids": {
+  "7e221b77e0847be4ca11768059ff1597": "UTMA00001",
+  "794c44dd2bf8d28419a7953d5a7d228e": "UTMA00002",
+  "21faec3b318252e4d8bf08c0fd7cb57a": "UTMA00003",
+  "570c1e8845289e24e97cfe99c9c88468": "UTMA00004",
+  "bbd1ddc987dc3d646aa8d77be2cad481": "UTMA00005",
+  "38ad9ff0c7a686442b157fb93f1a6a20": "UTMA00006",
+  "7078d86f15dd32d4bb4540ac2ff9e0ac": "UTMA00007",
+  "b4c6544d9eb780144bf7712d21ec2dbf": "UTMA00008",
+  "bdb3eb13b1114bd3b853c5d98e48fa91": "UTMA00009",
+  "f8938e56eabd2e8438ec7bb950ec3ba7": "UTMA00010",
+  "5ef917820f793d84382ee4ff869cc90b": "UTMA00011",
+  "3e63e38e59acf954099c03788ec556dc": "UTMA00012",
+  "740597e7089a21d45a1319a929d4a6fd": "UTMA00013",
+  "ed4d93d4023b853449780b47d4afd2c6": "UTMA00014",
+  "073d8599573ed9a48a3982060c287675": "UTMA00015",
+  "61ac2e4da9b7de54fbce00fb1337f5e9": "UTMA00016"
+ },
+ "names": {
+  "Salt": ["ソルト", "Salt"],
+  "MANUKA_lilToon": ["マヌカ", "Manuka"],
+  "Shinano": ["しなの", "Shinano"],
+  "SELESTIA_lilToon": ["セレスティア", "Selestia"],
+  "rurune": ["ルルネ", "Rurune"],
+  "kaguya": ["輝夜", "Kaguya"],
+  "Kipfel": ["キプフェル", "Kipfel"],
+  "Mamehinata_PC": ["まめひなた", "Mamehinata"],
+  "Milltina": ["ミルティナ", "Milltina"],
+  "Melvii_ver1.00": ["メルヴィ", "Melvii"],
+  "Yumeka_v1.0": ["ゆめか", "Yumeka"],
+  "Felis": ["フェリス", "Felis"],
+  "RaddollV3": ["RadDollV3", "RadDollV3"],
+  "HatsuneMikuNT": ["ミク NT", "Miku NT"],
+  "Wolfchan_Body": ["ウルフちゃん", "Wolfchan"],
+  "Lapwing": ["ラップウィング", "Lapwing"],
+  "Diana": ["ディアナ", "Diana"],
+  "Hanka": ["斑霞", "Hanka"],
+  "MAYO": ["まよ", "Mayo"],
+  "mao": ["真央", "Mao"],
+  "Plum": ["プラム", "Plum"]
+ }
+}

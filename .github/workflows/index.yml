@@ -1,13 +1,16 @@
-# main が変わったら index.json を作り直し、枝「index」に置く（ゆにつめの「取ってくる」はそこを読む）
+# main が変わったら index.json（データベースの一覧）を作り直し、枝「index」に置く（ブラウザのページと、ゆにつめの「適用」がそこを読む）
 # main はブランチ保護（check 必須）なので Actions は push できない。一覧だけ別の枝にする（2026-12-19）
 name: index
 on:
   push:
     branches: [main]
-    paths: ["positions/**"]
+    paths: ["positions/**", "avatars.json"]
   workflow_dispatch:   # 手で流すとき（Actions の画面の Run workflow）
 permissions:
   contents: write
+  pull-requests: read   # 受付番号（ID）は Pull Request の番号から出す
+env:
+  NUM_BASE: "5"   # 受け口の wrangler.toml の NUM_BASE と同じ数。公開する直前に両方を合わせ、公開後は変えない
 # Merge が続いたとき 1 本ずつ流す
 concurrency:
   group: index
@@ -19,7 +22,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: python tools/build_index.py .
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?state=closed&per_page=100" --jq '.[] | select(.merged_at) | [.number, .head.ref, .title] | @tsv' > /tmp/pulls.tsv
+          python tools/build_index.py . /tmp/pulls.tsv
       - run: |
           mkdir /tmp/idx && cp index.json /tmp/idx/ && cd /tmp/idx
           git init -q -b index

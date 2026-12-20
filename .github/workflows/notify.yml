@@ -1,0 +1,27 @@
+# 投稿が来たら bot がコメントを付ける（案 OP01）。PR は鍵の持ち主＝作者の名前で作られるので、
+# 「自分のしたこと」として GitHub の知らせが来ない。bot のコメントなら、作者に知らせが届く見込み
+name: notify
+on:
+  pull_request:
+    types: [opened]
+    paths: ["positions/**"]
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  note:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+          BASE: ${{ github.base_ref }}
+          NUM: ${{ github.event.pull_request.number }}
+        run: |
+          git show "origin/$BASE:tools/pr_note.py" > /tmp/pr_note.py
+          mapfile -t files < <(git diff --name-only "origin/$BASE...$SHA" -- 'positions/*.json')
+          python3 /tmp/pr_note.py "$GITHUB_REPOSITORY" "$SHA" "${files[@]}" > /tmp/note.md
+          gh pr comment "$NUM" -R "$GITHUB_REPOSITORY" -F /tmp/note.md
