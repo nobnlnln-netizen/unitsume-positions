@@ -10,7 +10,7 @@ permissions:
   contents: write
   pull-requests: read   # 受付番号（ID）は Pull Request の番号から出す
 env:
-  NUM_BASE: "5"   # 受け口の wrangler.toml の NUM_BASE と同じ数。公開する直前に両方を合わせ、公開後は変えない
+  NUM_BASE: "6"   # 受け口の wrangler.toml の NUM_BASE と同じ数。公開する直前に両方を合わせ、公開後は変えない
 # Merge が続いたとき 1 本ずつ流す
 concurrency:
   group: index
